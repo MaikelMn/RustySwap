@@ -1,5 +1,3 @@
-# RustySwap
-
 RustySwap er en lokal filkonverterer for Windows, skrevet i Rust med Slint. Slipp en fil i vinduet eller bruk filvelgeren. Menyen viser utformatene som støttes for filtypen. Når jobben er ferdig åpner RustySwap Filutforsker med resultatfila markert.
 
 [![Made with Slint](https://slint.dev/logo/MadeWithSlint-logo-light.svg)](https://slint.dev/)
