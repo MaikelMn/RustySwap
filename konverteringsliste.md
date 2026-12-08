@@ -1,0 +1,142 @@
+# Konverteringsliste for RustySwap
+
+Prosjektet har 111 registrerte kildeendelser og 52 utformater. Menyen velger blant 1241 kombinasjoner av kildeendelse og utformat. En faktisk fil må inneholde et lesbart spor eller dokument av forventet type.
+
+| Kildetype | Godkjente kildeendelser | Mulige utformater | Verktøy |
+|---|---|---|---|
+| Video | MP4, M4V, MKV, MOV, AVI, WEBM, WMV, FLV, MPG, MPEG, TS, M2TS, 3GP, OGV | MKV, MOV, WEBM, AVI, MPG, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC, MP4 | FFmpeg, samt ImageMagick for ICO/HEIC |
+| Animasjon | GIF, APNG | MP4, MKV, MOV, WEBM, AVI, MPG, TS, OGV, PNG, JPG, WEBP, BMP, TIFF, AVIF, TGA, PPM, QOI, ICO, HEIC, GIF | FFmpeg, samt ImageMagick for ICO/HEIC |
+| Lyd | MP3, WAV, FLAC, M4A, AAC, OGG, OGA, OPUS, AIF, AIFF, AIFC, WMA, AC3, AMR, MKA, AU, CAF, WV, APE | WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, MP3 | FFmpeg |
+| Bilde | PNG, JPG, JPEG, JFIF, WEBP, BMP, TIF, TIFF, AVIF, ICO, TGA, QOI, PBM, PGM, PPM, J2K, JP2, JXL, PSD | JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC, PNG | FFmpeg, samt ImageMagick for ICO/HEIC |
+| HEIC/HEIF | HEIC, HEIF | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO | ImageMagick, eventuelt FFmpeg |
+| Krita/OpenRaster | KRA, ORA | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC | Innebygd ZIP-leser, eventuelt FFmpeg eller ImageMagick |
+| Tekstdokument | TXT, DOC, DOCX, ODT, RTF, FODT, OTT, DOT, DOTX, DOCM, WPD, WPS, ABW, SXW, PAGES, MD, MARKDOWN | PDF, DOCX, ODT, DOC, RTF, FODT, EPUB, MD, TXT | LibreOffice |
+| Regneark | XLS, XLSX, ODS, CSV, TSV, FODS, OTS, XLT, XLTX, XLSM, XLSB, SXC, NUMBERS, GNUMERIC, DBF, DIF, SLK | PDF, XLSX, ODS, CSV, TSV, FODS, XLS | LibreOffice |
+| Presentasjon | PPT, PPTX, ODP, FODP, OTP, PPS, PPSX, POT, POTX, PPTM, SXI, KEY | PDF, PPTX, ODP, FODP, PPT | LibreOffice |
+| Tegning | ODG, FODG, OTG, VSD, VSDX, SXD | PDF, FODG, SVG, PNG, JPG, WEBP, ODG | LibreOffice |
+| PDF | PDF | TXT | Innebygd PDF-leser |
+
+### Slik fungerer formatvalgene
+
+- Utformat med samme filtype blir utelatt. JPG, JPEG og JFIF regnes for eksempel som det samme formatet.
+- Video til lyd trenger et lydspor. Video til GIF bevarer bevegelse uten lyd. Andre bildeutformater tar én ramme. Eksport fra en enkeltbildefil bruker ett bilde.
+- KRA og ORA bruker det sammensatte bildet som er lagret i prosjektfila. Lag og redigeringsdata følger ikke med.
+- HEIC/HEIF kan leses med ImageMagick og libheif. HEIC som utformat krever i tillegg at den installerte ImageMagick-versjonen kan skrive HEIC.
+- TXT og CSV/TSV mister formatering. CSV/TSV eksporterer én tabell om gangen. Draw kan eksportere en side som bilde eller SVG via LibreOffice. PDF → TXT henter det eksisterende tekstlaget. Skannede PDF-er trenger OCR, som ligger utenfor denne funksjonen.
+- FFmpeg, LibreOffice og ImageMagick sjekkes og installeres via WinGet ved behov. LibreOffice og ImageMagick kan utløse Windows-forespørsel om administratorrettigheter. Nedlasting av verktøyene krever internett. Konverteringen og resultatfilene er lokale.
+
+### Eksakt liste per filendelse
+
+| Inndata | Utformater som vises i menyen |
+|---|---|
+| 3GP | MP4, MKV, MOV, WEBM, AVI, MPG, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| AAC | MP3, WAV, FLAC, M4A, OGG, OPUS, AIFF, AC3, WMA |
+| ABW | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB, MD |
+| AC3 | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, WMA |
+| AIF | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AC3, WMA |
+| AIFC | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AC3, WMA |
+| AIFF | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AC3, WMA |
+| AMR | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA |
+| APE | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA |
+| APNG | MP4, MKV, MOV, WEBM, AVI, MPG, TS, OGV, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| AU | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA |
+| AVI | MP4, MKV, MOV, WEBM, MPG, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| AVIF | PNG, JPG, WEBP, BMP, TIFF, GIF, TGA, PPM, QOI, ICO, HEIC |
+| BMP | PNG, JPG, WEBP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| CAF | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA |
+| CSV | PDF, XLSX, ODS, XLS, TSV, FODS |
+| DBF | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |
+| DIF | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |
+| DOC | PDF, DOCX, ODT, RTF, TXT, FODT, EPUB, MD |
+| DOCM | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB, MD |
+| DOCX | PDF, ODT, DOC, RTF, TXT, FODT, EPUB, MD |
+| DOT | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB, MD |
+| DOTX | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB, MD |
+| FLAC | MP3, WAV, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA |
+| FLV | MP4, MKV, MOV, WEBM, AVI, MPG, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| FODG | PDF, ODG, SVG, PNG, JPG, WEBP |
+| FODP | PDF, PPTX, ODP, PPT |
+| FODS | PDF, XLSX, ODS, XLS, CSV, TSV |
+| FODT | PDF, DOCX, ODT, DOC, RTF, TXT, EPUB, MD |
+| GIF | MP4, MKV, MOV, WEBM, AVI, MPG, TS, OGV, PNG, JPG, WEBP, BMP, TIFF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| GNUMERIC | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |
+| HEIC | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO |
+| HEIF | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO |
+| ICO | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, HEIC |
+| J2K | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| JFIF | PNG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| JP2 | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| JPEG | PNG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| JPG | PNG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| JXL | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| KEY | PDF, PPTX, ODP, PPT, FODP |
+| KRA | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| M2TS | MP4, MKV, MOV, WEBM, AVI, MPG, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| M4A | MP3, WAV, FLAC, AAC, OGG, OPUS, AIFF, AC3, WMA |
+| M4V | MKV, MOV, WEBM, AVI, MPG, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| MARKDOWN | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB |
+| MD | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB |
+| MKA | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA |
+| MKV | MP4, MOV, WEBM, AVI, MPG, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| MOV | MP4, MKV, WEBM, AVI, MPG, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| MP3 | WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA |
+| MP4 | MKV, MOV, WEBM, AVI, MPG, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| MPEG | MP4, MKV, MOV, WEBM, AVI, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| MPG | MP4, MKV, MOV, WEBM, AVI, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| NUMBERS | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |
+| ODG | PDF, FODG, SVG, PNG, JPG, WEBP |
+| ODP | PDF, PPTX, PPT, FODP |
+| ODS | PDF, XLSX, XLS, CSV, TSV, FODS |
+| ODT | PDF, DOCX, DOC, RTF, TXT, FODT, EPUB, MD |
+| OGA | MP3, WAV, FLAC, M4A, AAC, OPUS, AIFF, AC3, WMA |
+| OGG | MP3, WAV, FLAC, M4A, AAC, OPUS, AIFF, AC3, WMA |
+| OGV | MP4, MKV, MOV, WEBM, AVI, MPG, TS, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| OPUS | MP3, WAV, FLAC, M4A, AAC, OGG, AIFF, AC3, WMA |
+| ORA | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| OTG | PDF, ODG, FODG, SVG, PNG, JPG, WEBP |
+| OTP | PDF, PPTX, ODP, PPT, FODP |
+| OTS | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |
+| OTT | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB, MD |
+| PAGES | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB, MD |
+| PBM | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| PDF | TXT |
+| PGM | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| PNG | JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| POT | PDF, PPTX, ODP, PPT, FODP |
+| POTX | PDF, PPTX, ODP, PPT, FODP |
+| PPM | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, QOI, ICO, HEIC |
+| PPS | PDF, PPTX, ODP, PPT, FODP |
+| PPSX | PDF, PPTX, ODP, PPT, FODP |
+| PPT | PDF, PPTX, ODP, FODP |
+| PPTM | PDF, PPTX, ODP, PPT, FODP |
+| PPTX | PDF, ODP, PPT, FODP |
+| PSD | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| QOI | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, ICO, HEIC |
+| RTF | PDF, DOCX, ODT, DOC, TXT, FODT, EPUB, MD |
+| SLK | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |
+| SXC | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |
+| SXD | PDF, ODG, FODG, SVG, PNG, JPG, WEBP |
+| SXI | PDF, PPTX, ODP, PPT, FODP |
+| SXW | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB, MD |
+| TGA | PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, PPM, QOI, ICO, HEIC |
+| TIF | PNG, JPG, WEBP, BMP, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| TIFF | PNG, JPG, WEBP, BMP, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| TS | MP4, MKV, MOV, WEBM, AVI, MPG, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| TSV | PDF, XLSX, ODS, XLS, CSV, FODS |
+| TXT | PDF, DOCX, ODT, DOC, RTF, FODT, EPUB, MD |
+| VSD | PDF, ODG, FODG, SVG, PNG, JPG, WEBP |
+| VSDX | PDF, ODG, FODG, SVG, PNG, JPG, WEBP |
+| WAV | MP3, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA |
+| WEBM | MP4, MKV, MOV, AVI, MPG, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| WEBP | PNG, JPG, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| WMA | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3 |
+| WMV | MP4, MKV, MOV, WEBM, AVI, MPG, TS, OGV, MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA, PNG, JPG, WEBP, BMP, TIFF, GIF, AVIF, TGA, PPM, QOI, ICO, HEIC |
+| WPD | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB, MD |
+| WPS | PDF, DOCX, ODT, DOC, RTF, TXT, FODT, EPUB, MD |
+| WV | MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, AC3, WMA |
+| XLS | PDF, XLSX, ODS, CSV, TSV, FODS |
+| XLSB | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |
+| XLSM | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |
+| XLSX | PDF, ODS, XLS, CSV, TSV, FODS |
+| XLT | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |
+| XLTX | PDF, XLSX, ODS, XLS, CSV, TSV, FODS |

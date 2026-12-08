@@ -1,0 +1,16 @@
+[package]
+name = "rustyswap"
+description = "Lokal filkonvertering for Windows"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+slint = { version = "~1.19", features = ["unstable-winit-030"] }
+rfd = "0.18"
+tempfile = "3.27"
+url = "2.5"
+pdf-extract = "0.12"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[build-dependencies]
+winresource = "0.1"
